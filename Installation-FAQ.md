@@ -1,5 +1,3 @@
-# Installation FAQ
-
 ### Q: How to address the "Your hostname does not resolve to a loopback address" message?
 
 #### macOS
