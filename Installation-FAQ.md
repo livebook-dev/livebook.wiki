@@ -2,16 +2,22 @@
 
 #### macOS
 
-This may be caused by a faulty hostname configuration. You can verify if that's the case with:
+This may be caused by a faulty hostname configuration. You can verify if that's the case by opening the macOS Terminal application:
 
 ```console
 $ scutil --get HostName
 ```
 
-If it prints "HostName: not set", then the issue is confirmed. To address this, you can set the Hostname to `_` and let macOS fill it in for you:
+If it prints "HostName: not set" or it prints a hostname made of only numbers or invalid characters, then the issue is confirmed. To address this, you can set the Hostname to `_` and let macOS fill it in for you:
 
 ```console
 $ sudo scutil --set HostName _
+```
+
+Alternatively, you can set your hostname explicitly:
+
+```console
+$ sudo scutil --set HostName my-machine
 ```
 
 Prompt your password and you should be good to go.
