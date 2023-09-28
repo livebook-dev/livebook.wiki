@@ -1,6 +1,27 @@
 ### Q: How to address the "Your hostname does not resolve to a loopback address" message?
 
-#### macOS
+There may be different root causes for the problem above. Please find the subsection that applies to you.
+
+#### Are you using a VPN?
+
+Some VPNs, such as Cisco Any Connect, may block or disable the loopback address. Therefore, you must configure Desktop to use longnames.
+
+* If you are using Livebook Desktop on Windows, create a file named ".livebookdesktop.bat" in your User Profile folder with the following contents:
+
+      set LIVEBOOK_DISTRIBUTION=name
+      set LIVEBOOK_NODE=livebook@127.0.0.1
+
+* If you are using Livebook Desktop on macOS, create a file named ".livebookdesktop.sh" at your User Home with the following contents:
+
+      export LIVEBOOK_DISTRIBUTION=name
+      export LIVEBOOK_NODE=livebook@127.0.0.1
+
+* If you are using Livebook's CLI or from source, consider using longnames:
+
+      $ livebook server --name livebook@127.0.0.1
+      $ elixir --name livebook@127.0.0.1 -S mix phx.server
+
+#### Are you using macOS?
 
 This may be caused by a faulty hostname configuration. You can verify if that's the case by opening the macOS Terminal application:
 
@@ -21,7 +42,3 @@ $ sudo scutil --set HostName my-machine
 ```
 
 Prompt your password and you should be good to go.
-
-#### All Operating Systems
-
-If you are using Livebook from the command line, you may also pass the `--name livebook@127.0.0.1` option.
