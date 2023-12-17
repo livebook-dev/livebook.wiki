@@ -24,6 +24,16 @@ $ sudo scutil --set HostName my-machine
 
 Prompt your password and you should be good to go.
 
+#### Are you using Windows?
+
+DNS configuration on some flavors of Windows may create an issue with loopback resolution. If you see the "hostname does not resolve to a loopback address" error in the log (typically found at `C:\Users\[username]\AppData\Local\Livebook\Logs\Livebook.log`), the hosts file on your system might be misconfigured or missing entries. You should check if there's an entry for `localhost` mapped to `127.0.0.1`.
+
+* Open Notepad as an administrator (right-click on Notepad and select 'Run as administrator')
+* In Notepad, open the file `C:\Windows\System32\drivers\etc\hosts`
+* Look for a line that reads `127.0.0.1 localhost` (it might be commented out). If it's not there, simply add it
+* Save the file and exit Notepad
+* Reboot Windows
+
 #### Are you using a VPN?
 
 Some VPNs, such as Cisco Any Connect, may block or disable the loopback address. Therefore, you must configure Desktop to use longnames.
