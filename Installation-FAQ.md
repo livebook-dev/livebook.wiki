@@ -52,3 +52,7 @@ Some VPNs, such as Cisco Any Connect, may block or disable the loopback address.
 
       $ livebook server --name livebook@127.0.0.1
       $ elixir --name livebook@127.0.0.1 -S mix phx.server
+
+### Q: How to address the "Protocol 'inet_tcp': register/listen error: no_reg_reply_from_epmd" message?
+
+If you are seeing this message, this means `epmd` is either not installed, not running, or behind a firewall. Open up the macOS terminal and type `epmd` directly. The command should succeed or ask for the required permissions if not. If the command is not available, make sure your Erlang installation has all necessary packages.
