@@ -1,3 +1,11 @@
+## Archive
+
+We believe these issues should no longer occur on the latest Livebook version. If they do happen, please open an issue.
+
+<details>
+<summary>Prior to v0.13</summary>
+
+
 ### Q: How to address the "Your hostname does not resolve to a loopback address" message?
 
 There may be different root causes for the problem above. Please find the subsection that applies to you.
@@ -56,3 +64,5 @@ Some VPNs, such as Cisco Any Connect, may block or disable the loopback address.
 ### Q: How to address the "Protocol 'inet_tcp': register/listen error: no_reg_reply_from_epmd" message?
 
 If you are seeing this message, this means `epmd` is either not installed, not running, or behind a firewall. Open up the macOS terminal and type `epmd` directly. The command should succeed or ask for the required permissions if not. If the command is not available, make sure your Erlang installation has all necessary packages.
+
+</details>
